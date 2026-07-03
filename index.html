@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#05070e"/>
+<title>Visual Data Art — Interactive 3D Map of Art History</title>
+<meta name="description" content="The history of art as a navigable 3D network — 8 eras and 9 art forms from the first cave paintings to today, world traditions, exhibitions and nearly 1,500 artists and works joined by golden threads of influence."/>
+<link rel="canonical" href="https://vdata.liako.eu/art/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Visual Data by Liako"/>
+<meta property="og:url" content="https://vdata.liako.eu/art/"/>
+<meta property="og:title" content="Visual Data Art — Interactive 3D Map of Art History"/>
+<meta property="og:description" content="8 eras, 9 art forms, world traditions and nearly 1,500 artists and works — the history of art as one navigable network of influence."/>
+<meta property="og:image" content="https://vdata.liako.eu/og/art.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="3D network map of art history — eras, art forms and cross-influence arcs"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Visual Data Art — Interactive 3D Map of Art History"/>
+<meta name="twitter:description" content="8 eras, 9 art forms and nearly 1,500 artists and works — art history as one navigable network."/>
+<meta name="twitter:image" content="https://vdata.liako.eu/og/art.jpg"/>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","@id":"https://vdata.liako.eu/art/#app","name":"Visual Data Art","alternateName":"InterArt 360","url":"https://vdata.liako.eu/art/","description":"Interactive 3D network of art history — 8 eras and 9 art forms from prehistory to contemporary, world traditions, exhibitions and nearly 1,500 artists and works, connected by cross-influence arcs.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and WebGL","isAccessibleForFree":true,"inLanguage":"en","image":"https://vdata.liako.eu/og/art.jpg","creator":{"@id":"https://liako.eu/#organization"},"publisher":{"@id":"https://liako.eu/#organization"},"isPartOf":{"@id":"https://vdata.liako.eu/#website"},"about":[{"@type":"Thing","name":"History of art","sameAs":"https://en.wikipedia.org/wiki/History_of_art"}]},
+ {"@type":"BreadcrumbList","@id":"https://vdata.liako.eu/art/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Visual Data","item":"https://vdata.liako.eu/"},{"@type":"ListItem","position":2,"name":"Art","item":"https://vdata.liako.eu/art/"}]},
+ {"@type":"WebSite","@id":"https://vdata.liako.eu/#website","name":"Visual Data by Liako","url":"https://vdata.liako.eu/","publisher":{"@id":"https://liako.eu/#organization"}},
+ {"@type":"Organization","@id":"https://liako.eu/#organization","name":"Liako","url":"https://liako.eu/"}
+]}
+</script>
+<link rel="icon" href="/icons/liako-32x32.png" sizes="32x32"/>
+<link rel="icon" href="/icons/liako-192x192.png" sizes="192x192"/>
+<link rel="apple-touch-icon" href="/icons/liako-180x180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="includes/css/style.css"/>
+</head>
+<body>
+<div id="graph"></div>
+<div id="loading">Assembling the art universe…</div>
+
+<header>
+  <div class="brand">
+    <h1>Visual Data <span class="d">Art</span></h1>
+    <div class="sub">All of art in one interactive map — from the first cave painting to today.</div>
+  </div>
+  <div id="controls">
+    <button id="bAll" title="Show every bubble at once and keep them all visible — clicking then only moves the camera">Show all</button>
+    <button id="bFit" title="Fit everything currently open into view">Fit view</button>
+    <button id="bReset" title="Collapse back to the eras">Reset</button>
+  </div>
+  <div id="search"><input id="q" type="search" placeholder="Search artist, movement…" autocomplete="off"/></div>
+</header>
+<div id="crumbs"></div>
+
+<div id="panel">
+  <div class="close" id="pclose">×</div>
+  <div class="ph" id="pph"></div>
+  <div class="bd" id="pbd"></div>
+</div>
+
+<div id="legend"></div>
+<div id="hud"></div>
+
+<script src="https://unpkg.com/3d-force-graph"></script>
+<script>if(typeof ForceGraph3D==='undefined'){document.write('<script src="https://cdn.jsdelivr.net/npm/3d-force-graph"><\/script>');}</script>
+<script src="includes/js/data.js"></script>
+<script src="includes/js/app.js?v=2"></script>
+<script defer src="/track.js"></script>
+</body>
+</html>
