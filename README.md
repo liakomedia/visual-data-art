@@ -1,5 +1,15 @@
 # Visual Data Art — the history of art as one navigable 3D network
 
+[![Live](https://img.shields.io/badge/live-vdata.liako.eu%2Fart-000000?style=flat-square&logo=googlechrome&logoColor=white)](https://vdata.liako.eu/art/)
+[![Licence: MIT (code)](https://img.shields.io/badge/licence-MIT_(code)-f4f4f4?style=flat-square)](LICENSE)
+[![Three.js](https://img.shields.io/badge/three.js-3d--force--graph-049EF4?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Artists & works](https://img.shields.io/badge/artists_&_works-~1%2C500-f0a6c0?style=flat-square)](#)
+[![Structure](https://img.shields.io/badge/structure-8_eras_·_9_forms-b58ee7?style=flat-square)](#)
+[![Build](https://img.shields.io/badge/build-none_·_vanilla_JS-3fb950?style=flat-square)](#running-locally)
+
+![Visual Data Art — orbiting the network](preview.gif)
+
+
 **Live: [vdata.liako.eu/art](https://vdata.liako.eu/art/)**
 
 InterArt 360: the history of art as an interactive 3D network — 8 eras × 9 art forms from
