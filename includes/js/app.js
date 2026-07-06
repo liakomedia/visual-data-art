@@ -65,6 +65,20 @@ function currentData(){
   return {nodes:ns,links:ls};
 }
 
+const hiddenTypes=new Set(), _legendChips=[];
+function refreshLegendChips(){ _legendChips.forEach(c=>c.el.classList.toggle('off',!c.isOn())); }
+function applyTypeVisibility(){   // re-apply the visibility fns so existing objects update in place
+  Graph.nodeVisibility(Graph.nodeVisibility()); Graph.linkVisibility(Graph.linkVisibility()); }
+function mkToggle(el, html, isOn, onToggle){
+  const s=document.createElement('span'); s.className='lg tgl'+(isOn()?'':' off'); s.innerHTML=html;
+  s.title='Click to show / hide';
+  s.onclick=()=>{ onToggle(); s.classList.toggle('off', !isOn()); _syncLegendMaster(); };
+  el.appendChild(s); _legendChips.push({el:s,isOn,toggle:onToggle}); return s;
+}
+/* master tick box: one click selects / unselects every art form; shows a dash when mixed */
+function _syncLegendMaster(){ const cb=document.getElementById('legend-all'); if(!cb) return;
+  const on=_legendChips.filter(c=>c.isOn()).length;
+  cb.checked = on===_legendChips.length; cb.indeterminate = on>0 && on<_legendChips.length; }
 /* =====================  BUILD 3D GRAPH  ===================== */
 const elGraph=document.getElementById('graph');
 let Graph, _dl=null, _deg={}, hoverNode=null;
@@ -93,6 +107,9 @@ function boot(){
    .linkDirectionalParticleWidth(l=> l.influence?1.9:1.3)
    .linkDirectionalParticleColor(l=> l.influence?'#fff2c8':'#cfe0ff')
    .onNodeHover(n=>{ hoverNode=n; elGraph.style.cursor = n?'pointer':'grab'; if(n) showPanel(n); })
+   .nodeVisibility(n=> !hiddenTypes.has(n.type))
+   .linkVisibility(l=>{ const a=typeof l.source==='object'?l.source:byId[l.source], b=typeof l.target==='object'?l.target:byId[l.target];
+     return !(a&&hiddenTypes.has(a.type)) && !(b&&hiddenTypes.has(b.type)); })
    .onBackgroundClick(()=>{ })
    .graphData(currentData());
 
@@ -150,6 +167,7 @@ function tickLabels(){
   for(const id in labelEls){
     const n=byId[id], el=labelEls[id];
     if(n.x==null){ el.style.opacity=0; continue; }
+    if(hiddenTypes.has(n.type)){ el.style.opacity=0; continue; }
     let c; try{ c=Graph.graph2ScreenCoords(n.x,n.y,n.z); }catch(e){ el.style.opacity=0; continue; }
     if(!c||isNaN(c.x)||c.x<-60||c.y<-30||c.x>W2+60||c.y>H2+30){ el.style.opacity=0; continue; }
     // distance to camera → favour nearer bubbles so labels of things far behind drop out (less overlap on spin)
@@ -393,10 +411,17 @@ function updateCrumbs(n){
 /* =====================  LEGEND / HUD  ===================== */
 function buildLegend(){
   const el=document.getElementById('legend');
-  el.innerHTML='<b>ART FORMS</b>';
+  el.innerHTML='<b>ART FORMS · click to hide / show</b>';
+  el.insertAdjacentHTML('afterbegin',
+    '<label class="lg" style="width:100%;cursor:pointer;user-select:none;margin-bottom:2px;color:#eaf0ff">'+
+    '<input type="checkbox" id="legend-all" checked style="accent-color:#ffe08a;margin:0 7px 0 0;cursor:pointer;vertical-align:-2px">select / unselect all</label>');
+  document.getElementById('legend-all').onchange=e=>{ const on=e.target.checked;
+    _legendChips.forEach(c=>{ if(c.toggle && c.isOn()!==on) c.toggle(); });
+    refreshLegendChips(); _syncLegendMaster(); };
   ['arch','sculp','paint','music','lit','live','cine','media','comic','design','world'].forEach(k=>{
-    el.insertAdjacentHTML('beforeend',
-      `<span class="lg"><span class="sw" style="background:${TYPES[k].c}"></span>${TYPES[k].label}</span>`);
+    mkToggle(el, `<span class="sw" style="background:${TYPES[k].c}"></span>${TYPES[k].label}`,
+      ()=>!hiddenTypes.has(k),
+      ()=>{ hiddenTypes.has(k)?hiddenTypes.delete(k):hiddenTypes.add(k); applyTypeVisibility(); });
   });
   el.insertAdjacentHTML('beforeend',
     `<span class="lg" style="width:100%;margin-top:3px;color:#ffe08a"><span class="sw" style="background:#ffe08a"></span>Gold arc = cross-influence</span>`);
