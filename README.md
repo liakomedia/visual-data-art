@@ -37,5 +37,6 @@ Code is [MIT](LICENSE). **Not covered**: the compiled art-history dataset
 (`includes/js/data.js`), and the LIAKO name and branding.
 
 Sister projects: [visual-data-cosmos](https://github.com/liakomedia/visual-data-cosmos) ·
-[visual-data-solar](https://github.com/liakomedia/visual-data-solar) — compiled by
+[visual-data-solar](https://github.com/liakomedia/visual-data-solar) ·
+[visual-data-planet](https://github.com/liakomedia/visual-data-planet) — compiled by
 [Liako](https://liako.eu).
